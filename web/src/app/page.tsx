@@ -1,21 +1,65 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
+import { FunnelCharts } from "@/components/FunnelCharts";
 
-export default async function DashboardPage() {
-  const supabase = getSupabaseServerClient();
+type DashboardProps = {
+  searchParams: Promise<{ source?: string }>;
+};
+
+const VALID_SOURCES = ["slate", "hubspot"] as const;
+
+export default async function DashboardPage({ searchParams }: DashboardProps) {
+  const supabase = await getSupabaseServerClient();
+
+  // 1. Auth Guard: verify the user's JWT on the server
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  // 2. Sign-Out Server Action
+  async function signOut() {
+    "use server";
+    const supabaseServer = await getSupabaseServerClient();
+    await supabaseServer.auth.signOut();
+    redirect("/login");
+  }
+
+  // 3. Read & validate the ?source= query param (Next.js 16 async searchParams)
+  const { source } = await searchParams;
+  const activeSource = VALID_SOURCES.includes(
+    source as (typeof VALID_SOURCES)[number],
+  )
+    ? source
+    : null;
+
+  // 4. Build the 3 queries and conditionally chain .eq() if a source is selected
+  let conversionQuery = supabase.from("v_funnel_conversion").select("*");
+  let velocityQuery = supabase.from("v_funnel_velocity").select("*");
+  let campaignsQuery = supabase
+    .from("v_campaign_assisted_movement")
+    .select("*")
+    .limit(10);
+
+  if (activeSource) {
+    conversionQuery = conversionQuery.eq("source_system", activeSource);
+    velocityQuery = velocityQuery.eq("source_system", activeSource);
+    campaignsQuery = campaignsQuery.eq("source_system", activeSource);
+  }
 
   const [
     { data: conversion, error: cErr },
     { data: velocity, error: vErr },
     { data: campaigns, error: cmpErr },
-  ] = await Promise.all([
-    supabase.from("v_funnel_conversion").select("*"),
-    supabase.from("v_funnel_velocity").select("*"),
-    supabase.from("v_campaign_assisted_movement").select("*").limit(10),
-  ]);
+  ] = await Promise.all([conversionQuery, velocityQuery, campaignsQuery]);
 
   if (cErr || vErr || cmpErr) {
     return (
-      <main className="p-8 font-mono text-red-600">
+      <main className="p-8 font-mono text-red-500">
         Error loading metrics:{" "}
         {cErr?.message || vErr?.message || cmpErr?.message}
       </main>
@@ -25,13 +69,60 @@ export default async function DashboardPage() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100 p-8">
       <div className="max-w-5xl mx-auto space-y-10">
-        <header className="border-b border-slate-800 pb-4">
-          <h1 className="text-3xl font-bold tracking-tight">FunnelLens MVP</h1>
-          <p className="text-slate-400 mt-1">
-            CRM-Agnostic Funnel Conversion, Velocity &amp; 14-Day Assisted
-            Attribution
-          </p>
+        <header className="border-b border-slate-800 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">
+              FunnelLens MVP
+            </h1>
+            <p className="text-slate-400 mt-1">
+              CRM-Agnostic Funnel Conversion, Velocity &amp; 14-Day Assisted
+              Attribution
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-xs text-slate-400 font-mono">
+              {user.email}
+            </span>
+            <form action={signOut}>
+              <button
+                type="submit"
+                className="rounded border border-slate-700 bg-slate-900 hover:bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200"
+              >
+                Sign Out
+              </button>
+            </form>
+          </div>
         </header>
+
+        {/* Source Filter Navigation */}
+        <nav className="flex items-center gap-2">
+          <span className="text-xs uppercase tracking-wider text-slate-500 mr-2">
+            CRM Source:
+          </span>
+          {[
+            { label: "All", value: null, href: "/" },
+            { label: "Slate", value: "slate", href: "/?source=slate" },
+            { label: "HubSpot", value: "hubspot", href: "/?source=hubspot" },
+          ].map((tab) => {
+            const isActive = activeSource === tab.value;
+            return (
+              <Link
+                key={tab.label}
+                href={tab.href}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium transition ${
+                  isActive
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-900 text-slate-400 hover:text-slate-100 border border-slate-800"
+                }`}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <FunnelCharts conversion={conversion ?? []} velocity={velocity ?? []} />
 
         {/* Metric 1: Stage-to-Stage Conversion */}
         <section className="space-y-3">
