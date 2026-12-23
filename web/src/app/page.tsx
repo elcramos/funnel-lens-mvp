@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
 import { FunnelCharts } from "@/components/FunnelCharts";
+import { SlateUploadForm } from "@/components/SlateUploadForm";
 
 type DashboardProps = {
   searchParams: Promise<{ source?: string }>;
@@ -121,6 +122,8 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
             );
           })}
         </nav>
+
+        <SlateUploadForm />
 
         <FunnelCharts conversion={conversion ?? []} velocity={velocity ?? []} />
 

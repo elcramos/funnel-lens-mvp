@@ -1,4 +1,4 @@
-Slate_Ref_ID,Entry_Term,Program_Interest,Inquiry_Date,App_Started_Date,App_Submitted_Date,Deposited_Date,Campaign_Name,Channel,Touchpoint_Date
+slate_ref_id,entry_term,program_interest,inquiry_date,app_started_date,app_submitted_date,deposited_date,campaign_name,channel,touchpoint_date
 SLATE-10001,Fall 2027,Applied Tech,2026-08-10T12:00:00.000Z,2026-08-15T12:00:00.000Z,2026-08-16T12:00:00.000Z,,"Fall Open House Invite",email,2026-08-14T12:00:00.000Z
 SLATE-10002,Fall 2027,Health Sciences,2026-09-05T12:00:00.000Z,,,,"Fall Open House Invite",email,2026-09-09T12:00:00.000Z
 SLATE-10003,Fall 2027,Health Sciences,2026-06-10T12:00:00.000Z,2026-06-28T12:00:00.000Z,,,"Hands-On ROI Search",paid_search,2026-06-13T12:00:00.000Z
