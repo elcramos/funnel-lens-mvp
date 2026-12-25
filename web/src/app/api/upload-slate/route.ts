@@ -123,7 +123,7 @@ export async function POST(request: Request) {
 
     for (const stage of STAGE_MAP) {
       const dateVal = row[stage.key];
-      if (dateVal) {
+      if (typeof dateVal === "string" && dateVal.trim().length > 0) {
         transitions.push({
           workspace_id: workspaceId,
           prospect_id: prospectId,
