@@ -62,18 +62,21 @@ export async function syncHubSpotAction() {
       "lastname",
       "lifecyclestage",
       "createdate",
-      "hs_lastmodifieddate",
+      "lastmodifieddate",
     ],
     limit: 100,
   };
 
   if (lastSync?.synced_at) {
-    const watermarkMs = String(new Date(lastSync.synced_at).getTime());
+    const LOOKBACK_MS = 5 * 60 * 1000; // 5-min buffer for HubSpot search index lag
+    const watermarkMs = String(
+      new Date(lastSync.synced_at).getTime() - LOOKBACK_MS,
+    );
     searchBody.filterGroups = [
       {
         filters: [
           {
-            propertyName: "hs_lastmodifieddate",
+            propertyName: "lastmodifieddate",
             operator: "GTE",
             value: watermarkMs,
           },
@@ -140,7 +143,7 @@ export async function syncHubSpotAction() {
       ).toLowerCase();
       const mapped = HUBSPOT_STAGE_MAP[rawStage] ?? HUBSPOT_STAGE_MAP.lead;
       const occurredAt =
-        contact.properties?.hs_lastmodifieddate ||
+        contact.properties?.lastmodifieddate ||
         contact.properties?.createdate ||
         new Date().toISOString();
 
