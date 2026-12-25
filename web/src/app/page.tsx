@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSupabaseServerClient } from "@/lib/supabase-server";
 import { FunnelCharts } from "@/components/FunnelCharts";
 import { SlateUploadForm } from "@/components/SlateUploadForm";
+import { HubSpotSyncButton } from "@/components/HubSpotSyncButton";
 
 type DashboardProps = {
   searchParams: Promise<{ source?: string }>;
@@ -38,13 +39,21 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
     ? source
     : null;
 
-  // 4. Build the 3 queries and conditionally chain .eq() if a source is selected
+  // 4. Build the 4 queries and conditionally chain .eq() if a source is selected
   let conversionQuery = supabase.from("v_funnel_conversion").select("*");
   let velocityQuery = supabase.from("v_funnel_velocity").select("*");
   let campaignsQuery = supabase
     .from("v_campaign_assisted_movement")
     .select("*")
     .limit(10);
+  const lastSyncQuery = supabase
+    .from("sync_logs")
+    .select("synced_at")
+    .eq("source_system", "hubspot")
+    .eq("status", "success")
+    .order("synced_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
 
   if (activeSource) {
     conversionQuery = conversionQuery.eq("source_system", activeSource);
@@ -56,7 +65,13 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
     { data: conversion, error: cErr },
     { data: velocity, error: vErr },
     { data: campaigns, error: cmpErr },
-  ] = await Promise.all([conversionQuery, velocityQuery, campaignsQuery]);
+    { data: lastSync, error: syncErr },
+  ] = await Promise.all([
+    conversionQuery,
+    velocityQuery,
+    campaignsQuery,
+    lastSyncQuery,
+  ]);
 
   if (cErr || vErr || cmpErr) {
     return (
@@ -65,6 +80,10 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
         {cErr?.message || vErr?.message || cmpErr?.message}
       </main>
     );
+  }
+
+  if (syncErr) {
+    console.error("Failed to load HubSpot sync status:", syncErr.message);
   }
 
   return (
@@ -124,6 +143,7 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
         </nav>
 
         <SlateUploadForm />
+        <HubSpotSyncButton lastSyncedAt={lastSync?.synced_at ?? null} />
 
         <FunnelCharts conversion={conversion ?? []} velocity={velocity ?? []} />
 

@@ -67,7 +67,7 @@ async function fetchAllContacts() {
   let after = null;
 
   do {
-    const url = new URL("https://api.hubapi.com/crm/v3/objects/contacts");
+    const url = new URL("https://api.hubapi.com/crm/2026-09/objects/contacts");
     url.searchParams.set("limit", "100");
     url.searchParams.set("properties", PROPERTIES);
     if (after) url.searchParams.set("after", after);
