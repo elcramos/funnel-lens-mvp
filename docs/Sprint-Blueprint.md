@@ -12,3 +12,7 @@
 ### How do I prevent cross-tenant data leaks in a multi-tenant analytics platform?
 
 Use tenant-scoped unique keys, Postgres RLS enforced at the engine layer, and server-only ingestion credentials.
+
+### What parameters may prompt expansion of scope?
+
+All sprint work is completed before January 3 and clear needs are identified, prioritizing items marked as ou-of-scope above.
