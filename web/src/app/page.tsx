@@ -4,6 +4,7 @@ import { getSupabaseServerClient } from "@/lib/supabase-server";
 import { FunnelCharts } from "@/components/FunnelCharts";
 import { SlateUploadForm } from "@/components/SlateUploadForm";
 import { HubSpotSyncButton } from "@/components/HubSpotSyncButton";
+import { ExportCsvButton } from "@/components/ExportCsvButton";
 
 type DashboardProps = {
   searchParams: Promise<{ source?: string }>;
@@ -189,6 +190,13 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
               </tbody>
             </table>
           </div>
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-lg font-semibold">Funnel Conversion</h2>
+            <ExportCsvButton
+              data={conversion ?? []}
+              filename={`funnellens-conversion-${source ?? "all"}.csv`}
+            />
+          </div>
         </section>
 
         {/* Metric 2: Median Velocity */}
@@ -256,6 +264,14 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="flex items-center justify-between mb-3">
+            <h2 className="text-lg font-semibold">Campaign Conversion</h2>
+            <ExportCsvButton
+              data={campaigns ?? []}
+              filename={`funnellens-campaigns-${source ?? "all"}.csv`}
+            />
           </div>
         </section>
       </div>
