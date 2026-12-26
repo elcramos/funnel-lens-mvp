@@ -1,0 +1,4 @@
+slate_ref_id,entry_term,program_interest,inquiry_date,app_started_date,app_submitted_date,deposited_date,campaign_name,channel,touchpoint_date
+TENANTB-001,Fall 2027,Welding,2026-09-10T12:00:00.000Z,2026-09-15T12:00:00.000Z,2026-08-16T12:00:00.000Z,,"Fall Open House Invite",email,2026-08-14T12:00:00.000Z
+TENANTB-002,Fall 2027,Architecture,2026-10-05T12:00:00.000Z,,,,"Fall Open House Invite",email,2026-09-09T12:00:00.000Z
+TENANTB-003,Fall 2027,Polymer Engineering,2026-11-10T12:00:00.000Z,2026-06-28T12:00:00.000Z,,,"Hands-On ROI Search",paid_search,2026-06-13T12:00:00.000Z
