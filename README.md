@@ -1,4 +1,4 @@
-> CRM-agnostic funnel conversion, velocity, and campaign-assisted attribution in one canonical clean room: https://funnel-lens-mvp.vercel.app/
+> cdCRM-agnostic funnel conversion, velocity, and campaign-assisted attribution in one canonical clean room: https://funnel-lens-mvp.vercel.app/
 
 ```mermaid
 flowchart LR
