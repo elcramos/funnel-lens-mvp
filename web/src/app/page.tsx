@@ -207,7 +207,7 @@ export default async function DashboardPage({ searchParams }: DashboardProps) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {velocity?.map((row) => (
               <div
-                key={`${row.source_system}-${row.stage_order}`}
+                key={`${row.source_system}-${row.stage_order}-${row.transition_label}`}
                 className="rounded-lg border border-slate-800 bg-slate-900/60 p-4"
               >
                 <div className="text-xs font-mono uppercase text-sky-400">
