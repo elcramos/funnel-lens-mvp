@@ -159,3 +159,4 @@ vite.config.ts.timestamp-*
 .DS_Store
 .next/
 
+*hubspot.config.yml
