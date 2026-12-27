@@ -33,10 +33,13 @@ jobs:
       - name: Install dependencies (clean)
         run: npm ci
 
-      - name: TypeScript type check
+      - name: Generate Next.js types & TypeScript type check
         run: |
           npx next typegen
           npx tsc --noEmit
+
+      - name: Run unit tests
+        run: npm test
 
       - name: Next.js production build
         env:
