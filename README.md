@@ -4,6 +4,21 @@
 
 > CRM-agnostic funnel conversion, velocity, and campaign-assisted attribution in one canonical clean room: https://funnel-lens-mvp.vercel.app/
 
+## Live Production Preview
+
+![FunnelLens Production Dashboard](docs/assets/dashboard-overview.png)
+
+![FunnelLens Production Dashboard](docs/assets/dashboard-conversion-table.png)
+
+<details>
+<summary>View Automated CI/CD Quality Gate (Node 26, TypeScript, Vitest, Next.js Build)</summary>
+
+![GitHub Actions CI Pipeline](docs/assets/ci-pipeline-green.png)
+
+</details>
+
+## Architectural Overview
+
 ```mermaid
 flowchart LR
   A[Slate CSV Upload<br/>Zod Validation] --> C[(Supabase Postgres<br/>Canonical Schema + RLS)]
@@ -12,7 +27,7 @@ flowchart LR
   D --> E[Next.js 16 App Router<br/>@supabase/ssr + Recharts]
 ```
 
-# Key Architectural Highlights
+## Key Architectural Highlights
 
 - **Canonical Schema:** prospects, stage_transitions, touchpoints
 - **Database-Enforced Multi-Tenancy:** zero service_role in web runtime
