@@ -17,4 +17,10 @@ flowchart LR
 - **Canonical Schema:** prospects, stage_transitions, touchpoints
 - **Database-Enforced Multi-Tenancy:** zero service_role in web runtime
 - **Incremental Watermark Sync:** lastmodifieddate + 5-min lookback buffer
-- **Scaling trade-offs:** [GitHub](https://github.com/elcramos/funnel-lens-mvp/blob/main/docs/ARCHITECTURE.md)
+- **Scaling trade-offs:** [Architecture](docs/ARCHITECTURE.md)
+
+### Architecture Decision Records (ADRs)
+
+- [ADR-001: Canonical 3-Table Schema vs. JSONB/EAV](docs/adr/001-canonical-schema-over-jsonb.md)
+- [ADR-002: Database-Enforced RLS Multi-Tenancy vs. App-Layer Filtering](docs/adr/002-database-enforced-rls-multi-tenancy.md)
+- [ADR-003: Incremental Watermark Polling vs. Real-Time Webhooks](docs/adr/003-incremental-watermark-over-webhooks.md)
