@@ -17,7 +17,7 @@
 
 </details>
 
-## Architectural Overview
+## Architecture Overview
 
 ```mermaid
 flowchart LR
@@ -27,7 +27,7 @@ flowchart LR
   D --> E[Next.js 16 App Router<br/>@supabase/ssr + Recharts]
 ```
 
-## Key Architectural Highlights
+### Key Architectural Highlights
 
 - **Canonical Schema:** prospects, stage_transitions, touchpoints
 - **Database-Enforced Multi-Tenancy:** zero service_role in web runtime

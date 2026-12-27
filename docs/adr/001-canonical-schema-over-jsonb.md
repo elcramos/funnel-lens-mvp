@@ -8,7 +8,7 @@ Need to unify heterogeneous CRMs (Higher-Ed Slate CSV exports + B2B HubSpot REST
 
 Normalize all sources into a strict 3-table relational schema (`prospects`, `stage_transitions`, `touchpoints`) enforced by Zod at ingestion.
 
-## Alternatives Considered:
+## Alternatives Considered
 
 Raw JSONB document store (fast to ingest, but pushes schema-drift complexity into slow, brittle SQL queries) and Entity-Attribute-Value / EAV (notorious join overhead at scale).
 

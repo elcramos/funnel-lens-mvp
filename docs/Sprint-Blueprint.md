@@ -15,4 +15,4 @@ Use tenant-scoped unique keys, Postgres RLS enforced at the engine layer, and se
 
 ### What parameters may prompt expansion of scope?
 
-All sprint work is completed before January 3 and clear needs are identified, prioritizing items marked as ou-of-scope above.
+All sprint work is completed before January 3 and clear needs are identified, prioritizing items marked as out-of-scope above.
